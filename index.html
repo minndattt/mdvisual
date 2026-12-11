@@ -17,32 +17,57 @@
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Montserrat', 'sans-serif'],
-                    },
-                    colors: {
-                        dark: {
-                            950: '#000000',
-                            900: '#09090b',
-                            850: '#121215',
-                            800: '#18181b',
-                            700: '#27272a',
+        if (window.tailwind) {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['Inter', 'sans-serif'],
+                            display: ['Montserrat', 'sans-serif'],
+                        },
+                        colors: {
+                            dark: {
+                                950: '#000000',
+                                900: '#09090b',
+                                850: '#121215',
+                                800: '#18181b',
+                                700: '#27272a',
+                            }
                         }
                     }
                 }
-            }
+            };
         }
     </script>
 
+    <!-- Custom CSS & Fallback dự phòng đảm bảo giao diện luôn nền đen sang trọng -->
     <style>
-        body {
-            background-color: #000000;
-            color: #fafafa;
+        :root {
+            color-scheme: dark;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        html, body {
+            background-color: #000000 !important;
+            color: #fafafa !important;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            margin: 0;
+            padding: 0;
             overflow-x: hidden;
+        }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        .bg-dark-900 {
+            background-color: #09090b;
+        }
+        .bg-dark-850 {
+            background-color: #121215;
+        }
+        .bg-dark-800 {
+            background-color: #18181b;
         }
         /* Hiệu ứng kính mờ cho thanh điều hướng */
         .glass-nav {
@@ -80,23 +105,14 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #52525b;
         }
-        /* Hiệu ứng nhịp nhẹ cho nút liên hệ nổi */
-        @keyframes pulse-ring {
-            0% { transform: scale(0.95); opacity: 0.7; }
-            70% { transform: scale(1.25); opacity: 0; }
-            100% { transform: scale(1.25); opacity: 0; }
-        }
-        .pulse-ring::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 9999px;
-            border: 2px solid rgba(255, 255, 255, 0.45);
-            animation: pulse-ring 2.2s infinite;
+        /* Fix hiển thị date picker trên nền tối */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
         }
     </style>
 </head>
-<body class="antialiased selection:bg-white selection:text-black">
+<body class="bg-black text-zinc-50 antialiased selection:bg-white selection:text-black">
 
     <!-- ===================================================================== -->
     <!-- CẤU HÌNH THÔNG TIN THƯƠNG HIỆU                                        -->
@@ -107,7 +123,9 @@
             phoneDisplay: "0985 242 351",
             phoneRaw: "0985242351",
             zaloLink: "https://zalo.me/0985242351",
+            facebookLink: "https://www.facebook.com/share/1CLYrEwSdZ/?mibextid=wwXIfr",
             email: "mdvisualvn@gmail.com",
+            gmailComposeLink: "https://mail.google.com/mail/?view=cm&fs=1&to=mdvisualvn@gmail.com&su=Li%C3%AAn%20h%E1%BB%87%20%C4%91%E1%BA%B7t%20l%E1%BB%8Bch%20ch%E1%BB%A5p%20%E1%BA%A3nh%20-%20MD%20Visual",
             location: "Sài Gòn"
         };
     </script>
@@ -120,10 +138,8 @@
                 <!-- LOGO MD VISUAL -->
                 <a href="#home" class="flex items-center gap-3 group focus:outline-none" aria-label="MD Visual Home">
                     <svg class="h-11 w-auto transition-transform duration-300 group-hover:scale-105" viewBox="0 0 180 90" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <!-- Khối chữ MD được tính toán tọa độ cân đối chính giữa viewBox (tâm X = 90) -->
                         <path d="M18 52L32 14H48L58 34L75 14H96L86 52H71L78 28L59 49H49L42 28L33 52H18Z" fill="#FFFFFF"/>
                         <path d="M97 14H134C148 14 156 22 152 33C148 45 137 52 121 52H88L97 14ZM108 40H121C128 40 133 37 135 33C137 28 134 26 128 26H113L108 40Z" fill="#FFFFFF"/>
-                        <!-- Chữ VISUAL căn đúng tâm X = 90 -->
                         <text x="90" y="76" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="14" font-weight="400" letter-spacing="10" text-anchor="middle" dx="5">VISUAL</text>
                     </svg>
                 </a>
@@ -140,7 +156,7 @@
                 </nav>
 
                 <!-- NÚT MENU MOBILE -->
-                <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl text-zinc-300 hover:text-white hover:bg-zinc-900 focus:outline-none" aria-label="Mở menu">
+                <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-xl text-zinc-300 hover:text-white hover:bg-zinc-900 focus:outline-none" aria-label="Mở menu">
                     <i class="fa-solid fa-bars text-xl"></i>
                 </button>
             </div>
@@ -158,7 +174,6 @@
 
     <!-- ================= HERO SECTION ================= -->
     <section id="home" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-black">
-        <!-- Ảnh nền mờ nghệ thuật -->
         <div class="absolute inset-0 z-0">
             <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=2000&q=80" 
                  alt="MD Visual Atmosphere" 
@@ -168,13 +183,11 @@
         </div>
 
         <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <!-- Huy hiệu thương hiệu & khu vực -->
             <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-800 text-xs font-medium tracking-widest uppercase text-zinc-300 mb-8">
                 <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
                 Event &amp; Product Photography • Sài Gòn
             </div>
 
-            <!-- Logo lớn trung tâm -->
             <div class="flex justify-center items-center w-full mb-6">
                 <svg class="h-24 sm:h-32 w-auto mx-auto block" viewBox="0 0 180 90" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M18 52L32 14H48L58 34L75 14H96L86 52H71L78 28L59 49H49L42 28L33 52H18Z" fill="#FFFFFF"/>
@@ -202,13 +215,12 @@
             </div>
         </div>
 
-        <!-- Cuộn xuống indicator -->
         <a href="#services" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-zinc-500 hover:text-white transition-colors animate-bounce" aria-label="Cuộn xuống">
             <i class="fa-solid fa-chevron-down text-lg"></i>
         </a>
     </section>
 
-    <!-- ================= SERVICES SECTION (CHỈ 2 DỊCH VỤ DUY NHẤT) ================= -->
+    <!-- ================= SERVICES SECTION ================= -->
     <section id="services" class="py-24 bg-dark-900 border-t border-zinc-900">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-16">
@@ -316,19 +328,18 @@
 
                 <!-- BỘ LỌC PORTFOLIO -->
                 <div class="inline-flex p-1.5 rounded-2xl bg-dark-900 border border-zinc-800 self-start">
-                    <button class="filter-btn active px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-black transition-all" data-filter="all">
+                    <button type="button" class="filter-btn active px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-black transition-all" data-filter="all">
                         Tất cả
                     </button>
-                    <button class="filter-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-zinc-400 hover:text-white transition-all" data-filter="event">
+                    <button type="button" class="filter-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-zinc-400 hover:text-white transition-all" data-filter="event">
                         Sự kiện
                     </button>
-                    <button class="filter-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-zinc-400 hover:text-white transition-all" data-filter="product">
+                    <button type="button" class="filter-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-zinc-400 hover:text-white transition-all" data-filter="product">
                         Sản phẩm
                     </button>
                 </div>
             </div>
 
-            <!-- LƯU Ý THAY ẢNH THẬT: Tạo thư mục "images" trên GitHub, tải ảnh của bạn lên rồi đổi src bên dưới thành src="images/ten-anh.jpg" -->
             <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 <!-- Item 1: Sự kiện -->
                 <div class="portfolio-card group relative rounded-2xl overflow-hidden bg-zinc-950 border border-zinc-800 aspect-[4/3] cursor-pointer" 
@@ -438,7 +449,7 @@
                 <div class="p-7 rounded-3xl bg-black border border-zinc-800 hover:border-zinc-700 transition-colors">
                     <span class="inline-block text-xs font-bold tracking-widest text-zinc-500 mb-4">BƯỚC 01</span>
                     <h3 class="text-lg font-bold text-white mb-2">Tiếp nhận &amp; Tư vấn</h3>
-                    <p class="text-sm text-zinc-400 leading-relaxed">Trao đổi nhanh qua form trên web, Zalo hoặc SĐT về thời gian, địa điểm sự kiện hoặc số lượng, phong cách sản phẩm.</p>
+                    <p class="text-sm text-zinc-400 leading-relaxed">Trao đổi nhanh qua form trên web, Fanpage, Zalo hoặc SĐT về thời gian, địa điểm sự kiện hoặc số lượng, phong cách sản phẩm.</p>
                 </div>
 
                 <div class="p-7 rounded-3xl bg-black border border-zinc-800 hover:border-zinc-700 transition-colors">
@@ -473,7 +484,7 @@
                         <p class="text-xs font-semibold tracking-widest uppercase text-zinc-400 mb-3">Liên hệ hợp tác</p>
                         <h2 class="text-3xl sm:text-4xl font-bold text-white">Kết nối với MD Visual</h2>
                         <p class="text-zinc-400 mt-4 leading-relaxed">
-                            Cần trao đổi về lịch chụp sự kiện sắp tới hoặc lên ý tưởng chụp sản phẩm tại Sài Gòn? Điền thông tin bên cạnh và bấm <strong class="text-white">Gửi</strong> để chuyển thẳng vào Gmail của mình, hoặc nhắn nhanh qua Zalo nhé!
+                            Cần trao đổi về lịch chụp sự kiện sắp tới hoặc lên ý tưởng chụp sản phẩm tại Sài Gòn? Điền thông tin bên cạnh và bấm <strong class="text-white">Gửi</strong> để chuyển thẳng vào Gmail của mình, hoặc nhắn nhanh qua Zalo / Fanpage nhé!
                         </p>
                     </div>
 
@@ -493,9 +504,24 @@
                             <i class="fa-solid fa-arrow-up-right-from-square text-zinc-500 group-hover:text-white"></i>
                         </a>
 
+                        <!-- Nút Fanpage Facebook -->
+                        <a id="facebook-btn" href="https://www.facebook.com/share/1CLYrEwSdZ/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" 
+                           class="flex items-center justify-between p-5 rounded-2xl bg-dark-900 border border-zinc-800 hover:border-sky-500/60 transition-all group">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-sky-600/15 border border-sky-500/30 flex items-center justify-center text-sky-400 text-lg">
+                                    <i class="fa-brands fa-facebook-f"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-zinc-400">Xem thêm tác phẩm &amp; nhắn tin Fanpage</p>
+                                    <p class="text-base font-bold text-white group-hover:text-sky-400 transition-colors">MD Visual Official</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-zinc-500 group-hover:text-white"></i>
+                        </a>
+
                         <!-- Nút Số điện thoại + Copy -->
                         <div class="flex items-center justify-between p-5 rounded-2xl bg-dark-900 border border-zinc-800">
-                            <a id="phone-link" href="tel:0985242351" class="flex items-center gap-4 group">
+                            <a id="phone-link" href="tel:0985242351" onclick="handlePhoneClick()" class="flex items-center gap-4 group">
                                 <div class="w-12 h-12 rounded-xl bg-emerald-600/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-lg">
                                     <i class="fa-solid fa-phone"></i>
                                 </div>
@@ -512,7 +538,7 @@
 
                         <!-- Nút Email + Copy -->
                         <div class="flex items-center justify-between p-5 rounded-2xl bg-dark-900 border border-zinc-800">
-                            <a id="email-link" href="mailto:mdvisualvn@gmail.com" class="flex items-center gap-4 group overflow-hidden">
+                            <a id="email-link" href="https://mail.google.com/mail/?view=cm&fs=1&to=mdvisualvn@gmail.com" target="_blank" rel="noopener noreferrer" onclick="handleEmailClick()" class="flex items-center gap-4 group overflow-hidden">
                                 <div class="w-12 h-12 rounded-xl bg-black border border-zinc-700 flex items-center justify-center text-white text-lg shrink-0">
                                     <i class="fa-regular fa-envelope"></i>
                                 </div>
@@ -555,11 +581,9 @@
 
                         <!-- Form tích hợp FormSubmit gửi thẳng tới mdvisualvn@gmail.com -->
                         <form id="booking-form" action="https://formsubmit.co/mdvisualvn@gmail.com" method="POST" class="space-y-5">
-                            <!-- Cấu hình ẩn cho FormSubmit -->
                             <input type="hidden" name="_subject" value="Yêu cầu đặt lịch chụp mới - MD Visual">
                             <input type="hidden" name="_captcha" value="false">
                             <input type="hidden" name="_template" value="table">
-                            <!-- Honeypot chống spam -->
                             <input type="text" name="_honey" style="display:none">
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -597,7 +621,6 @@
                                           class="w-full px-4 py-3.5 rounded-xl bg-black border border-zinc-800 text-white text-sm focus:outline-none focus:border-white transition-colors"></textarea>
                             </div>
 
-                            <!-- 2 NÚT HÀNH ĐỘNG CHÍNH: "GỬI" & "COPY & MỞ ZALO" -->
                             <div class="flex flex-col sm:flex-row gap-3 pt-2">
                                 <button type="submit" id="submit-btn" class="flex-1 px-6 py-4 rounded-xl bg-white hover:bg-zinc-200 text-black font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-white/10">
                                     <i class="fa-regular fa-paper-plane"></i>
@@ -616,50 +639,67 @@
         </div>
     </section>
 
-    <!-- ================= FOOTER ================= -->
-    <footer class="bg-black border-t border-zinc-900 py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div class="flex items-center gap-4">
-                <svg class="h-9 w-auto" viewBox="0 0 180 90" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M18 52L32 14H48L58 34L75 14H96L86 52H71L78 28L59 49H49L42 28L33 52H18Z" fill="#FFFFFF"/>
-                    <path d="M97 14H134C148 14 156 22 152 33C148 45 137 52 121 52H88L97 14ZM108 40H121C128 40 133 37 135 33C137 28 134 26 128 26H113L108 40Z" fill="#FFFFFF"/>
-                    <text x="90" y="76" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="14" font-weight="400" letter-spacing="10" text-anchor="middle" dx="5">VISUAL</text>
-                </svg>
-                <span class="text-xs text-zinc-500 border-l border-zinc-800 pl-4">
-                    Event &amp; Product Photography • Sài Gòn
-                </span>
+    <!-- ================= FOOTER (CHUYÊN NGHIỆP & CÂN ĐỐI) ================= -->
+    <footer class="bg-dark-900 border-t border-zinc-900 py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-10 border-b border-zinc-800/80">
+                <!-- Logo & Khẩu hiệu -->
+                <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                    <svg class="h-10 w-auto" viewBox="0 0 180 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 52L32 14H48L58 34L75 14H96L86 52H71L78 28L59 49H49L42 28L33 52H18Z" fill="#FFFFFF"/>
+                        <path d="M97 14H134C148 14 156 22 152 33C148 45 137 52 121 52H88L97 14ZM108 40H121C128 40 133 37 135 33C137 28 134 26 128 26H113L108 40Z" fill="#FFFFFF"/>
+                        <text x="90" y="76" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="14" font-weight="400" letter-spacing="10" text-anchor="middle" dx="5">VISUAL</text>
+                    </svg>
+                    <span class="text-xs text-zinc-400 sm:border-l sm:border-zinc-800 sm:pl-4">
+                        Event &amp; Product Photography • Sài Gòn
+                    </span>
+                </div>
+
+                <!-- Điều hướng nhanh -->
+                <nav class="flex flex-wrap items-center justify-center gap-6 text-xs font-medium text-zinc-400">
+                    <a href="#home" class="hover:text-white transition-colors">Trang chủ</a>
+                    <a href="#services" class="hover:text-white transition-colors">Dịch vụ</a>
+                    <a href="#portfolio" class="hover:text-white transition-colors">Tác phẩm</a>
+                    <a href="#workflow" class="hover:text-white transition-colors">Quy trình</a>
+                    <a href="#contact" class="hover:text-white transition-colors">Liên hệ</a>
+                </nav>
+
+                <!-- Cụm 4 kênh kết nối đồng bộ -->
+                <div class="flex items-center gap-3">
+                    <a id="footer-fb-link" href="https://www.facebook.com/share/1CLYrEwSdZ/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Fanpage MD Visual" title="Fanpage Facebook"
+                       class="w-10 h-10 rounded-full bg-black border border-zinc-800 text-zinc-300 hover:text-white hover:border-sky-500/70 transition-all flex items-center justify-center">
+                        <i class="fa-brands fa-facebook-f text-sm"></i>
+                    </a>
+                    <a id="footer-zalo-link" href="https://zalo.me/0985242351" target="_blank" rel="noopener noreferrer" aria-label="Zalo MD Visual" title="Chat Zalo"
+                       class="w-10 h-10 rounded-full bg-black border border-zinc-800 text-zinc-300 hover:text-white hover:border-blue-500/70 transition-all flex items-center justify-center text-[11px] font-extrabold">
+                        Zalo
+                    </a>
+                    <a id="footer-phone-link" href="tel:0985242351" onclick="handlePhoneClick()" aria-label="Gọi điện MD Visual" title="Gọi / Copy SĐT: 0985 242 351"
+                       class="w-10 h-10 rounded-full bg-black border border-zinc-800 text-zinc-300 hover:text-white hover:border-emerald-500/70 transition-all flex items-center justify-center">
+                        <i class="fa-solid fa-phone text-xs"></i>
+                    </a>
+                    <a id="footer-email-link" href="https://mail.google.com/mail/?view=cm&fs=1&to=mdvisualvn@gmail.com" target="_blank" rel="noopener noreferrer" onclick="handleEmailClick()" aria-label="Email MD Visual" title="Gửi Gmail / Copy Email"
+                       class="w-10 h-10 rounded-full bg-black border border-zinc-800 text-zinc-300 hover:text-white hover:border-zinc-500 transition-all flex items-center justify-center">
+                        <i class="fa-regular fa-envelope text-sm"></i>
+                    </a>
+                </div>
             </div>
 
-            <p class="text-xs text-zinc-500 text-center sm:text-right">
-                &copy; <span id="current-year"></span> <strong class="text-zinc-300">MD Visual</strong>. All rights reserved.
-            </p>
+            <!-- Dòng bản quyền -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+                <p>&copy; <span id="current-year"></span> <strong class="text-zinc-300">MD Visual</strong>. All rights reserved.</p>
+                <p>Chuyên Nhiếp Ảnh Sự Kiện &amp; Sản Phẩm tại Sài Gòn</p>
+            </div>
         </div>
     </footer>
 
-    <!-- ================= NÚT NỔI ZALO / GỌI NHANH GÓC DƯỚI ================= -->
-    <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
-        <!-- Nút Gọi Nhanh -->
-        <a href="tel:0985242351" aria-label="Gọi ngay 0985 242 351"
-           class="w-12 h-12 rounded-full bg-zinc-900 border border-zinc-700 text-white hover:bg-emerald-500 hover:text-black hover:border-emerald-400 shadow-2xl flex items-center justify-center transition-all">
-            <i class="fa-solid fa-phone text-base"></i>
-        </a>
-        <!-- Nút Chat Zalo Nổi -->
-        <a href="https://zalo.me/0985242351" target="_blank" rel="noopener noreferrer" aria-label="Chat Zalo MD Visual"
-           class="relative pulse-ring px-4 py-3 rounded-full bg-white text-black font-extrabold text-xs tracking-wide shadow-2xl hover:bg-zinc-200 transition-all flex items-center gap-2">
-            <span class="px-1.5 py-0.5 rounded bg-blue-600 text-white text-[10px] font-black">Zalo</span>
-            <span>0985 242 351</span>
-        </a>
-    </div>
-
-    <!-- ================= BẢNG CẢM ƠN (THANK YOU MODAL SAU KHI GỬI MAIL) ================= -->
+    <!-- ================= BẢNG CẢM ƠN ================= -->
     <div id="thank-you-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4" onclick="closeThankYouModal()">
         <div class="animate-modal-pop relative w-full max-w-lg rounded-3xl bg-dark-900 border border-zinc-700/80 p-8 sm:p-10 text-center shadow-2xl" onclick="event.stopPropagation()">
-            <!-- Nút đóng góc phải -->
             <button type="button" onclick="closeThankYouModal()" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-black border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600 transition-colors flex items-center justify-center" aria-label="Đóng bảng cảm ơn">
                 <i class="fa-solid fa-xmark"></i>
             </button>
 
-            <!-- Logo MD Visual -->
             <div class="flex justify-center items-center w-full mb-5">
                 <svg class="h-12 w-auto mx-auto block" viewBox="0 0 180 90" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M18 52L32 14H48L58 34L75 14H96L86 52H71L78 28L59 49H49L42 28L33 52H18Z" fill="#FFFFFF"/>
@@ -668,7 +708,6 @@
                 </svg>
             </div>
 
-            <!-- Icon dấu tích xác nhận -->
             <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-white text-black flex items-center justify-center text-2xl shadow-lg shadow-white/15">
                 <i class="fa-solid fa-check"></i>
             </div>
@@ -684,24 +723,28 @@
                 <strong class="text-zinc-200">MD Visual</strong> đã nhận được thông tin và sẽ liên hệ lại tư vấn chi tiết cho bạn trong thời gian sớm nhất!
             </p>
 
-            <!-- Các nút hành động trên bảng cảm ơn -->
             <div class="flex flex-col sm:flex-row gap-3">
-                <a href="https://zalo.me/0985242351" target="_blank" rel="noopener noreferrer" 
-                   class="flex-1 px-5 py-3.5 rounded-xl bg-white hover:bg-zinc-200 text-black font-bold text-sm transition-all flex items-center justify-center gap-2">
+                <a id="modal-zalo-btn" href="https://zalo.me/0985242351" target="_blank" rel="noopener noreferrer" 
+                   class="flex-1 px-4 py-3.5 rounded-xl bg-white hover:bg-zinc-200 text-black font-bold text-sm transition-all flex items-center justify-center gap-2">
                     <span class="px-1.5 py-0.5 rounded bg-blue-600 text-white text-[10px] font-black">Zalo</span>
-                    <span>Nhắn nhanh qua Zalo</span>
+                    <span>Nhắn Zalo</span>
+                </a>
+                <a id="modal-fb-btn" href="https://www.facebook.com/share/1CLYrEwSdZ/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" 
+                   class="flex-1 px-4 py-3.5 rounded-xl bg-black hover:bg-zinc-800 text-white font-semibold text-sm border border-zinc-700 hover:border-sky-500/60 transition-all flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-facebook-f text-sky-400"></i>
+                    <span>Fanpage</span>
                 </a>
                 <button type="button" onclick="closeThankYouModal()" 
-                        class="flex-1 px-5 py-3.5 rounded-xl bg-black hover:bg-zinc-800 text-white font-semibold text-sm border border-zinc-700 transition-all">
-                    Đóng / Gửi yêu cầu khác
+                        class="flex-1 px-4 py-3.5 rounded-xl bg-black hover:bg-zinc-800 text-zinc-300 font-semibold text-sm border border-zinc-800 transition-all">
+                    Đóng
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- ================= LIGHTBOX MODAL XEM ẢNH PHÓNG TO ================= -->
+    <!-- ================= LIGHTBOX MODAL ================= -->
     <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-md flex items-center justify-center p-4" onclick="closeLightbox()">
-        <button class="absolute top-6 right-6 w-12 h-12 rounded-full bg-zinc-900 border border-zinc-700 text-white hover:bg-white hover:text-black transition-colors flex items-center justify-center text-xl" aria-label="Đóng">
+        <button type="button" class="absolute top-6 right-6 w-12 h-12 rounded-full bg-zinc-900 border border-zinc-700 text-white hover:bg-white hover:text-black transition-colors flex items-center justify-center text-xl" aria-label="Đóng">
             <i class="fa-solid fa-xmark"></i>
         </button>
         <div class="max-w-5xl w-full text-center" onclick="event.stopPropagation()">
@@ -712,7 +755,7 @@
     </div>
 
     <!-- ================= TOAST THÔNG BÁO ================= -->
-    <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div id="toast" class="fixed bottom-10 left-1/2 -translate-x-1/2 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
         <div class="px-5 py-3.5 rounded-2xl bg-white text-black font-semibold text-sm shadow-2xl flex items-center gap-2.5 whitespace-nowrap">
             <i class="fa-solid fa-circle-check text-emerald-600"></i>
             <span id="toast-message">Thông báo</span>
@@ -721,31 +764,49 @@
 
     <!-- ================= JAVASCRIPT XỬ LÝ TƯƠNG TÁC ================= -->
     <script>
-        // 1. Đồng bộ thông tin từ BRAND_CONFIG lên giao diện
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('current-year').textContent = new Date().getFullYear();
             
             document.getElementById('zalo-btn').href = BRAND_CONFIG.zaloLink;
             document.getElementById('zalo-display').textContent = BRAND_CONFIG.phoneDisplay;
+            document.getElementById('footer-zalo-link').href = BRAND_CONFIG.zaloLink;
+            document.getElementById('modal-zalo-btn').href = BRAND_CONFIG.zaloLink;
             
+            document.getElementById('facebook-btn').href = BRAND_CONFIG.facebookLink;
+            document.getElementById('footer-fb-link').href = BRAND_CONFIG.facebookLink;
+            document.getElementById('modal-fb-btn').href = BRAND_CONFIG.facebookLink;
+
             document.getElementById('phone-link').href = `tel:${BRAND_CONFIG.phoneRaw}`;
             document.getElementById('phone-display').textContent = BRAND_CONFIG.phoneDisplay;
+            document.getElementById('footer-phone-link').href = `tel:${BRAND_CONFIG.phoneRaw}`;
             
-            document.getElementById('email-link').href = `mailto:${BRAND_CONFIG.email}`;
+            document.getElementById('email-link').href = BRAND_CONFIG.gmailComposeLink;
             document.getElementById('email-display').textContent = BRAND_CONFIG.email;
+            document.getElementById('footer-email-link').href = BRAND_CONFIG.gmailComposeLink;
         });
 
-        // 2. Toggle Menu Mobile
+        // Xử lý thông minh khi bấm nút Điện thoại & Email (tương thích cả Preview/Desktop lẫn Mobile)
+        function handlePhoneClick() {
+            copyText(BRAND_CONFIG.phoneRaw, `Đã sao chép SĐT ${BRAND_CONFIG.phoneDisplay} (Đang mở cuộc gọi...)`);
+        }
+
+        function handleEmailClick() {
+            copyText(BRAND_CONFIG.email, `Đã sao chép ${BRAND_CONFIG.email} & Đang mở Gmail...`);
+        }
+
+        // Toggle Menu Mobile
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-        document.querySelectorAll('.mobile-link').forEach(link => {
-            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-        });
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+        }
 
-        // 3. Bộ lọc Portfolio (Tất cả / Sự kiện / Sản phẩm)
+        // Bộ lọc Portfolio (Tất cả / Sự kiện / Sản phẩm)
         const filterBtns = document.querySelectorAll('.filter-btn');
         const portfolioCards = document.querySelectorAll('.portfolio-card');
 
@@ -769,7 +830,6 @@
             });
         });
 
-        // 4. Lightbox xem ảnh phóng to
         function openLightbox(card) {
             const img = card.querySelector('img').src;
             const title = card.querySelector('h3').textContent;
@@ -785,13 +845,11 @@
             document.getElementById('lightbox').classList.add('hidden');
         }
 
-        // 5. Chọn nhanh dịch vụ từ thẻ Dịch vụ xuống Form
         function selectService(serviceName) {
             const selectEl = document.getElementById('service-type');
             selectEl.value = serviceName;
         }
 
-        // 6. Hiển thị thông báo Toast
         function showToast(msg) {
             const toast = document.getElementById('toast');
             document.getElementById('toast-message').textContent = msg;
@@ -801,7 +859,6 @@
             }, 3200);
         }
 
-        // 7. Hàm Copy vào Clipboard
         function copyText(text, successMsg) {
             const tempInput = document.createElement('input');
             tempInput.value = text;
@@ -812,7 +869,6 @@
             showToast(successMsg);
         }
 
-        // 8. Nút "Copy & Mở Zalo": Copy nội dung form và mở thẳng Zalo MD Visual
         function copyAndOpenZalo() {
             const name = document.getElementById('client-name').value.trim() || 'Khách hàng';
             const phone = document.getElementById('client-phone').value.trim() || 'Chưa nhập';
@@ -828,7 +884,6 @@
             }, 600);
         }
 
-        // 9. Quản lý Bảng Cảm Ơn (Thank You Modal)
         const thankYouModal = document.getElementById('thank-you-modal');
         const thankYouClientName = document.getElementById('thank-you-client-name');
 
@@ -848,7 +903,6 @@
             }
         });
 
-        // 10. Gửi Form thẳng về Gmail mdvisualvn@gmail.com qua FormSubmit AJAX + Hiện Bảng Cảm Ơn
         const bookingForm = document.getElementById('booking-form');
         const submitBtn = document.getElementById('submit-btn');
         const submitBtnText = document.getElementById('submit-btn-text');
@@ -858,7 +912,6 @@
 
             const enteredName = document.getElementById('client-name').value.trim();
 
-            // Trạng thái đang gửi
             submitBtn.disabled = true;
             submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
             submitBtnText.textContent = 'Đang gửi...';
@@ -878,11 +931,9 @@
                     bookingForm.reset();
                     openThankYouModal(enteredName);
                 } else {
-                    // Fallback nếu cần kích hoạt FormSubmit lần đầu
                     bookingForm.submit();
                 }
             } catch (error) {
-                // Fallback sang form POST truyền thống
                 bookingForm.submit();
             } finally {
                 submitBtn.disabled = false;
